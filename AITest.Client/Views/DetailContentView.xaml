@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="AITest.Client.Views.DetailContentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:AITest.Client.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+        </Grid.RowDefinitions>   
+        
+        <!--第一行-->
+        <Border Grid.Row="0" BorderBrush="Gray">
+            <TextBlock Text="{Binding PeerAccount}"></TextBlock>
+        </Border>
+        <!--第二行 对话内容-->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding MessageList}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                                <ColumnDefinition Width="auto"></ColumnDefinition>
+                                <ColumnDefinition Width="*"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+
+                            <!--第一列 好友消息-->
+                            <StackPanel x:Name="LeftMsg" Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Left" Visibility="Collapsed">
+                                <TextBlock Text="{Binding SenderAccount}" FontWeight="Bold"></TextBlock>
+                                <TextBlock Text="{Binding SenderDateTime}" Foreground="Gray" FontSize="11"></TextBlock>
+                                <Border CornerRadius="8" MaxWidth="300">
+                                    <TextBlock Text="{Binding Content}" TextWrapping="Wrap"></TextBlock>
+                                </Border>
+                            </StackPanel>
+                            <!--第二列 回复消息-->
+                            <StackPanel x:Name="RightMsg" Grid.Column="2" Orientation="Vertical" HorizontalAlignment="Right" Visibility="Collapsed">
+                                <TextBlock Text="{Binding SenderAccount}" FontWeight="Bold" HorizontalAlignment="Right"></TextBlock>
+                                <TextBlock Text="{Binding SenderDateTime}" Foreground="Gray" FontSize="11" HorizontalAlignment="Right"></TextBlock>
+                                <Border CornerRadius="8" MaxWidth="300">
+                                    <TextBlock Text="{Binding Content}" TextWrapping="Wrap"></TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsFromMe}" Value="True">
+                                <Setter TargetName="RightMsg" Property="Visibility" Value="Visible"></Setter>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsFromMe}" Value="False">
+                                <Setter TargetName="LeftMsg" Property="Visibility" Value="Visible"></Setter>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <!--第三行 输入发送-->
+        <Grid Grid.Row="2" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="Auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0" Text="{Binding InputContent}" Height="30" Margin="0,0,8,0"></TextBox>
+            <Button Grid.Column="1" Content="发送" Command="{Binding SendCommand}" Height="30" Width="50"></Button>
+        </Grid>
+    </Grid>
+</UserControl>

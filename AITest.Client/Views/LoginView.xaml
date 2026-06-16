@@ -1,0 +1,45 @@
+﻿<Window x:Class="AITest.Client.Views.LoginView"
+        xmlns:hlpers="clr-namespace:AITest.Client.Helpers"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AITest.Client.Views"
+        mc:Ignorable="d"
+        Title="LoginViews" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock FontSize="20" FontWeight="ExtraBlack" HorizontalAlignment="Center" Margin="0,10">
+                    <Run>Welcome to login AITestStstem</Run>
+                </TextBlock>
+                <Image Source="/Resources/Login.jpg"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Column="1" >
+            <StackPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="账号:" Height="20" FontSize="16" Margin="0,0,10,0"></TextBlock>
+                    <TextBox Text="{Binding Account}"  Width="200" Height="20"></TextBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <TextBlock Text="密码:" Height="20" FontSize="16" Margin="0,0,10,0"></TextBlock>
+                    <PasswordBox hlpers:PasswordBoxHelper.Password="{Binding Password}" Width="200" Height="20"></PasswordBox>
+                </StackPanel>
+                <Button Content="登录" Width="200" Command="{Binding NavigateToMainCommand}"></Button>
+                <TextBlock Margin="5" HorizontalAlignment="Center">
+                    <Run>还没有账号？</Run>
+                    <Hyperlink Command="{Binding NavigateToRegisterCommand}">去注册</Hyperlink>
+                </TextBlock>
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+  
+    </Grid>
+</Window>
